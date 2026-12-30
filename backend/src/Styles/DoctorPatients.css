@@ -1,0 +1,435 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   DoctorPatients.css
+   Extracted from the inline <style> block in DoctorPatients.jsx.
+   Page-specific overrides are scoped under .dp-page to avoid affecting
+   other doctor pages that share the same layout class names.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ── Scrollbar ─────────────────────────────────────────────────────────────── */
+.scroll-custom::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.scroll-custom::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.05);
+  border-radius: 4px;
+}
+.scroll-custom::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 4px;
+}
+.scroll-custom::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* ── Glass panel ───────────────────────────────────────────────────────────── */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.4) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3) !important;
+}
+
+/* ── Hover elevation ───────────────────────────────────────────────────────── */
+.hover-elevate {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.2s ease,
+              border-color 0.2s ease,
+              background-color 0.2s ease !important;
+}
+.hover-elevate:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2) !important;
+  border-color: rgba(56, 189, 248, 0.35) !important;
+}
+
+/* ── Finance summary cards ─────────────────────────────────────────────────── */
+.finance-card-invoiced {
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.08) 0%,
+    rgba(59, 130, 246, 0.03) 100%
+  ) !important;
+  border: 1px solid rgba(56, 189, 248, 0.18) !important;
+  box-shadow: 0 4px 15px rgba(56, 189, 248, 0.04) !important;
+}
+.finance-card-paid {
+  background: linear-gradient(
+    135deg,
+    rgba(34, 197, 94, 0.08) 0%,
+    rgba(16, 185, 129, 0.03) 100%
+  ) !important;
+  border: 1px solid rgba(34, 197, 94, 0.18) !important;
+  box-shadow: 0 4px 15px rgba(34, 197, 94, 0.04) !important;
+}
+.finance-card-due {
+  background: linear-gradient(
+    135deg,
+    rgba(239, 68, 68, 0.08) 0%,
+    rgba(244, 63, 94, 0.03) 100%
+  ) !important;
+  border: 1px solid rgba(239, 68, 68, 0.18) !important;
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.04) !important;
+}
+
+/* ── Photo card ────────────────────────────────────────────────────────────── */
+.photo-card {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.2s ease;
+}
+.photo-card:hover {
+  border-color: rgba(56, 189, 248, 0.5);
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.15);
+}
+
+/* ── Drawer footer tabs (base static styles only) ──────────────────────────── */
+.bottom-tab {
+  flex: 1;
+  padding: 12px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 12px;
+  font-family: inherit;
+}
+
+/* ── Page-scoped overrides (.dp-page on the root div) ──────────────────────── */
+
+/* Hide the navbar on desktop (sidebar always visible); on mobile the hamburger is needed */
+@media (min-width: 769px) {
+  .dp-page .navbar,
+  .dp-page header.navbar {
+    display: none !important;
+  }
+}
+
+/* Force the portal-main to fill the viewport without scrolling */
+.dp-page .portal-main {
+  height: 100vh !important;
+  overflow: hidden !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Tooth group containers must not clip scaled/translated children */
+.dp-page .tooth-group-container {
+  overflow: visible !important;
+}
+
+/* Keep workspace panels container locked to available space */
+.dp-page .workspace-panels-container {
+  flex: 1 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+
+/* ── Tooth Hover and Highlight Overrides Scoped to .dp-page ────────────────── */
+.dp-page .tooth-interactive-wrapper {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  cursor: pointer;
+}
+
+/* Default positions based on upper/lower and selection */
+.dp-page .tooth-interactive-wrapper.tooth-upper {
+  transform: translateY(0) scale(1);
+}
+.dp-page .tooth-interactive-wrapper.tooth-upper.tooth-selected:not(.tooth-missing) {
+  transform: translateY(-3px) scale(1);
+}
+
+.dp-page .tooth-interactive-wrapper.tooth-lower {
+  transform: translateY(0) scale(1);
+}
+.dp-page .tooth-interactive-wrapper.tooth-lower.tooth-selected:not(.tooth-missing) {
+  transform: translateY(3px) scale(1);
+}
+
+/* Hover transforms (scale and shift) */
+.dp-page .tooth-interactive-wrapper.tooth-upper:hover:not(.tooth-missing) {
+  transform: translateY(-8px) scale(1.12) !important;
+  z-index: 10;
+}
+.dp-page .tooth-interactive-wrapper.tooth-lower:hover:not(.tooth-missing) {
+  transform: translateY(8px) scale(1.12) !important;
+  z-index: 10;
+}
+
+/* Missing teeth do not move */
+.dp-page .tooth-interactive-wrapper.tooth-missing {
+  transform: none !important;
+  cursor: default;
+  opacity: 0.45;
+}
+
+/* Body Path Transitions */
+.dp-page .tooth-body-path {
+  transition: stroke 0.2s ease, filter 0.2s ease, fill 0.2s ease !important;
+}
+
+/* Hover effects for tooth body outline */
+.dp-page .tooth-interactive-wrapper:hover .tooth-body-path {
+  stroke: #38bdf8 !important;
+  filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.5)) !important;
+}
+
+/* If body is hovered directly, make it slightly deeper sky-blue */
+.dp-page .tooth-body-path:hover {
+  stroke: #0ea5e9 !important;
+  filter: drop-shadow(0 0 7px rgba(14, 165, 233, 0.6)) !important;
+}
+
+/* Highlight number label on hover */
+.dp-page .tooth-group-container:hover .tooth-number-label {
+  color: #38bdf8 !important;
+}
+
+/* Surface polygons hover outlines & custom animations */
+.dp-page .tooth-surface-polygon {
+  transition: stroke 0.15s ease, fill 0.15s ease, filter 0.15s ease, opacity 0.15s ease !important;
+}
+
+.dp-page .tooth-surface-polygon:hover {
+  stroke: #38bdf8 !important;
+  filter: drop-shadow(0 0 3px rgba(56, 189, 248, 0.6)) !important;
+  opacity: 1 !important;
+  z-index: 10;
+}
+
+/* Hover fill tint for healthy, unselected, and non-decayed surfaces */
+.dp-page .tooth-surface-polygon:not(.surf-selected):not(.surf-decay):not(.surf-filled):hover {
+  fill: rgba(56, 189, 248, 0.25) !important;
+}
+
+/* ── Diagnosis Record Cards ────────────────────────────────────────────────── */
+.dp-record-card {
+  background: rgba(255, 255, 255, 0.018);
+  border: 1px solid rgba(255, 255, 255, 0.072);
+  border-radius: 14px;
+  overflow: hidden;
+  transition:
+    background 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.26s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.dp-record-card:hover {
+  background: rgba(255, 255, 255, 0.034);
+  border-color: rgba(255, 255, 255, 0.13);
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.28), 0 2px 6px rgba(0, 0, 0, 0.18);
+  transform: translateY(-1px);
+}
+.dp-record-card.dp-expanded-active {
+  background: rgba(239, 68, 68, 0.04);
+  border-color: rgba(239, 68, 68, 0.32);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(239, 68, 68, 0.06);
+  transform: none;
+}
+.dp-record-card.dp-expanded-active:hover {
+  border-color: rgba(239, 68, 68, 0.42);
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(239, 68, 68, 0.1);
+  transform: none;
+}
+.dp-record-card.dp-expanded-restored {
+  background: rgba(56, 189, 248, 0.04);
+  border-color: rgba(56, 189, 248, 0.32);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(56, 189, 248, 0.06);
+  transform: none;
+}
+.dp-record-card.dp-expanded-restored:hover {
+  border-color: rgba(56, 189, 248, 0.42);
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(56, 189, 248, 0.1);
+  transform: none;
+}
+
+/* Expand panel — max-height animation */
+.dp-expand-panel {
+  
+  overflow:visible !important;
+  transition:
+    max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.26s ease,
+    border-top-color 0.22s ease;
+}
+
+/* Inner diagnosis row hover */
+.dp-diag-row {
+  border-radius: 10px;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+.dp-diag-row:hover {
+  background: rgba(255, 255, 255, 0.035) !important;
+}
+
+/* Sessions list scroll container for desktop */
+.dp-page .dp-sessions-list {
+  max-height: calc(100vh - 310px);
+  overflow-y: auto;
+  padding-right: 4px;
+  padding-bottom: 20px;
+}
+
+/* Ensure outer containers have a clean, non-clipped bottom margin on their last item */
+.dp-page .dp-records-list > *:last-child,
+.dp-page .dp-sessions-list > *:last-child {
+  margin-bottom: 24px !important;
+}
+
+/* ── Mobile Responsive Styles ────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  /* Root container (portal-layout.dp-page): index.css forces height:100vh !important
+     overflow:hidden !important on .portal-layout — this unlocks page-level scroll. */
+  .dp-page {
+    height: auto !important;
+    overflow: visible !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Main viewport overrides */
+  .dp-page .portal-main {
+    height: auto !important;
+    overflow: visible !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+  }
+  .dp-page .workspace-panels-container {
+    flex: 0 0 auto !important;
+    min-height: auto !important;
+    flex-direction: column !important;
+    height: auto !important;
+    overflow: visible !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+  }
+  
+  /* Panel widths */
+  .dp-page .profile-panel-1 {
+    width: 100% !important;
+    height: auto !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+    box-sizing: border-box;
+    padding: 16px 12px !important;
+    overflow: visible !important;
+  }
+  .dp-page .chart-panel-3 {
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  
+  /* Tab content flow */
+  .dp-page .chart-tab-content {
+    overflow-y: visible !important;
+    height: auto !important;
+    flex: none !important;
+  }
+  
+  /* Horizontal scrolling for main workspace tabs */
+  .dp-page .workspace-tabs {
+    overflow-x: auto !important;
+    white-space: nowrap !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .dp-page .workspace-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .dp-page .workspace-tabs button {
+    flex: 0 0 auto !important;
+  }
+  
+  /* Billing grid layout */
+  .dp-page .billing-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+  
+  /* Constrained scroll lists on mobile to prevent clipping by parent/viewport boundaries */
+  .dp-page .dp-records-list {
+    max-height: calc(100vh - 340px) !important;
+    overflow-y: auto !important;
+  }
+  .dp-page .dp-sessions-list {
+    max-height: calc(100vh - 340px) !important;
+    overflow-y: auto !important;
+  }
+  .dp-page .dp-diag-details-list {
+    max-height: none !important;
+    overflow-y: visible !important;
+    padding-bottom: 0 !important;
+  }
+  .dp-page .session-details-list {
+    max-height: none !important;
+    overflow-y: visible !important;
+    padding-bottom: 0 !important;
+  }
+
+  /* Expanded containers constraints on mobile */
+  .dp-page .dp-record-card.dp-expanded-active .dp-expand-panel,
+  .dp-page .dp-record-card.dp-expanded-restored .dp-expand-panel {
+    max-height: 300px !important;
+    overflow-y: auto !important;
+  }
+  .dp-page .dp-record-card.dp-session-expanded .session-expand-panel {
+    max-height: 360px !important;
+    overflow-y: auto !important;
+  }
+  
+  /* Tooth Detail Popup Card */
+  .dp-page .tooth-popup-container {
+    flex-direction: column !important;
+  }
+  .dp-page .tooth-popup-left {
+    width: 100% !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+    box-sizing: border-box;
+  }
+  .dp-page .tooth-popup-grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  /* Sliding Patient Drawer panel overlay */
+  .drawer-panel {
+    left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Dental chart area: popup stacks below chart instead of squeezing beside it */
+  .dp-page .dp-chart-flex {
+    flex-direction: column !important;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Dental chart arch rows (~580px wide) scroll horizontally on phones */
+  .dp-page .dp-chart-left {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Prescription Medication Dosage Grid */
+  .dp-page .med-dosage-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .dp-page .med-dosage-grid > div:last-child {
+    grid-column: span 2 !important;
+  }
+}
+

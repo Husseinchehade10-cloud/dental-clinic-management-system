@@ -1,0 +1,383 @@
+/* ── PatientPayments.css ─────────────────────────────────────────────────────
+   Layout mirrors DoctorPatients Billing — patient-facing, read-only.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.ppb-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: ppb-rise 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes ppb-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Page header ── */
+.ppb-page-header { display: flex; flex-direction: column; gap: 4px; }
+.ppb-page-title  { margin: 0; font-size: 22px; font-weight: 700; color: var(--text-primary); }
+.ppb-page-sub    { margin: 0; font-size: 13px; color: var(--text-secondary); }
+
+/* ── Finance summary cards — exact DoctorPatients style ── */
+.ppb-finance-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+.ppb-fcard {
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s;
+}
+.ppb-fcard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+.ppb-fcard-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.ppb-fcard-val {
+  font-size: 20px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+/* Gradient backgrounds matching DoctorPatients finance-card-* */
+.ppb-fcard-invoiced {
+  background: linear-gradient(135deg, rgba(56,189,248,0.08) 0%, rgba(59,130,246,0.03) 100%);
+  border: 1px solid rgba(56,189,248,0.18);
+  box-shadow: 0 4px 15px rgba(56,189,248,0.04);
+}
+.ppb-fcard-paid {
+  background: linear-gradient(135deg, rgba(34,197,94,0.08) 0%, rgba(16,185,129,0.03) 100%);
+  border: 1px solid rgba(34,197,94,0.18);
+  box-shadow: 0 4px 15px rgba(34,197,94,0.04);
+}
+.ppb-fcard-due {
+  background: linear-gradient(135deg, rgba(239,68,68,0.08) 0%, rgba(244,63,94,0.03) 100%);
+  border: 1px solid rgba(239,68,68,0.18);
+  box-shadow: 0 4px 15px rgba(239,68,68,0.04);
+}
+
+/* Light mode overrides */
+.light-mode .ppb-fcard-val    { color: var(--text-primary); }
+.light-mode .ppb-fcard        { box-shadow: 0 1px 6px rgba(0,0,0,0.07); }
+
+/* ── Sections container ── */
+.ppb-sections { display: flex; flex-direction: column; gap: 14px; }
+
+/* ── Section block ── */
+.ppb-section {
+  background: rgba(255,255,255,0.01);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.light-mode .ppb-section {
+  background: #fff;
+  border-color: rgba(0,0,0,0.06);
+  box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+}
+
+.ppb-section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 14px 16px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s;
+}
+.ppb-section-header:hover { background: rgba(255,255,255,0.02); }
+
+.ppb-section-icon  { display: flex; align-items: center; flex-shrink: 0; }
+.ppb-section-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  flex: 1;
+}
+.ppb-section-count {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 9px;
+  flex-shrink: 0;
+}
+.ppb-section-chevron { color: var(--text-secondary); display: flex; align-items: center; }
+
+.ppb-section-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 14px 14px;
+  animation: ppb-rise 0.2s ease;
+}
+
+/* ── Invoice card ── */
+.ppb-inv-card {
+  background: var(--row-bg, rgba(255,255,255,0.02));
+  border: 1px solid var(--row-border, rgba(255,255,255,0.07));
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  cursor: pointer;
+  transition:
+    transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.2s,
+    border-color 0.2s;
+  overflow: hidden;
+}
+.ppb-inv-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  border-color: rgba(56,189,248,0.35);
+}
+
+/* ── Invoice summary (collapsed view) ── */
+.ppb-inv-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  flex-wrap: wrap;
+}
+.ppb-inv-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: 1;
+  min-width: 0;
+}
+.ppb-inv-num {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.ppb-inv-date {
+  font-size: 11px;
+  color: #64748b;
+  white-space: nowrap;
+}
+.ppb-type-chip {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 6px;
+  border: 1px solid;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+}
+
+.ppb-inv-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.ppb-inv-amounts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+}
+.ppb-inv-total  { font-size: 13px; font-weight: 700; color: var(--text-primary); }
+.ppb-inv-paid-sm { font-size: 10px; color: #10b981; }
+.ppb-inv-rem-sm  { font-size: 10px; font-weight: 600; }
+
+.ppb-status-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+.ppb-chevron { color: var(--text-secondary); display: flex; align-items: center; }
+
+/* Service/tooth hint line */
+.ppb-inv-hint {
+  font-size: 11.5px;
+  color: #64748b;
+  padding: 0 14px 10px;
+  line-height: 1.4;
+}
+
+/* ── Expanded detail panel ── */
+.ppb-detail {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: ppb-rise 0.18s ease;
+}
+.light-mode .ppb-detail { border-top-color: rgba(0,0,0,0.07); }
+
+.ppb-detail-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ppb-detail-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ppb-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  gap: 8px;
+}
+.ppb-detail-key {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #64748b;
+  font-size: 12.5px;
+  flex-shrink: 0;
+}
+.ppb-detail-val {
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+/* Finance sub-section */
+.ppb-finance {
+  background: rgba(255,255,255,0.015);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 9px;
+  padding: 12px;
+  gap: 8px;
+}
+.light-mode .ppb-finance { background: rgba(0,0,0,0.02); border-color: rgba(0,0,0,0.05); }
+
+.ppb-row-total {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 8px;
+  margin-top: 2px;
+}
+.light-mode .ppb-row-total { border-top-color: rgba(0,0,0,0.07); }
+.ppb-total-val  { font-size: 14px !important; }
+.ppb-discount   { color: #f59e0b !important; }
+
+/* Progress bar */
+.ppb-progress-wrap { display: flex; flex-direction: column; gap: 5px; margin-top: 6px; }
+.ppb-progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #94a3b8;
+}
+.ppb-progress-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.light-mode .ppb-progress-track { background: rgba(0,0,0,0.06); }
+.ppb-progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+/* Sub-section title */
+.ppb-sub-title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+  margin-bottom: 2px;
+}
+
+/* Payment history rows */
+.ppb-payment-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  flex-wrap: wrap;
+}
+.ppb-payment-row:last-child { border-bottom: none; }
+.light-mode .ppb-payment-row { border-bottom-color: rgba(0,0,0,0.05); }
+.ppb-payment-date   { flex: 1; min-width: 90px; }
+.ppb-payment-method { font-size: 11px; color: #64748b; background: rgba(255,255,255,0.04); padding: 1px 6px; border-radius: 4px; }
+.light-mode .ppb-payment-method { background: rgba(0,0,0,0.04); }
+.ppb-payment-amt    { font-weight: 700; color: #10b981; margin-left: auto; white-space: nowrap; }
+
+/* Installment rows */
+.ppb-inst-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  flex-wrap: wrap;
+}
+.ppb-inst-row:last-child { border-bottom: none; }
+.light-mode .ppb-inst-row { border-bottom-color: rgba(0,0,0,0.05); }
+.ppb-inst-num  { font-size: 10px; color: #64748b; width: 20px; flex-shrink: 0; }
+.ppb-inst-date { flex: 1; min-width: 90px; }
+.ppb-inst-note { font-size: 11px; color: #64748b; font-style: italic; }
+.ppb-inst-amt  { font-weight: 700; color: var(--text-primary); margin-left: auto; white-space: nowrap; }
+
+/* Empty state */
+.ppb-empty {
+  color: var(--text-secondary);
+  font-size: 14px;
+  text-align: center;
+  padding: 48px 24px;
+}
+.ppb-empty-sm {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .ppb-wrap            { gap: 18px; }
+  .ppb-finance-cards   { grid-template-columns: 1fr 1fr; }
+  .ppb-fcard-val       { font-size: 18px; }
+  .ppb-section-body    { padding: 0 10px 10px; }
+}
+@media (max-width: 480px) {
+  .ppb-finance-cards   { grid-template-columns: 1fr; }
+  .ppb-inv-summary     { gap: 8px; }
+  .ppb-inv-amounts     { display: none; }
+  .ppb-page-title      { font-size: 18px; }
+  .ppb-detail          { padding: 10px; }
+}

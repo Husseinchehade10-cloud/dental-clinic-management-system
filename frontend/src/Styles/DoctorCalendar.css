@@ -1,0 +1,253 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   DoctorCalendar.css
+   Extracted from the inline <style> block in DoctorCalendar.jsx.
+   All class names are unique to the calendar page — no prefixing needed.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* Layout */
+.calendar-layout-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+  animation: calFadeInUp 0.4s ease-out;
+  transition: grid-template-columns 0.3s ease;
+}
+.calendar-layout-container.has-sidebar { grid-template-columns: 1fr 380px; }
+@media (max-width: 1100px) {
+  .calendar-layout-container,
+  .calendar-layout-container.has-sidebar { grid-template-columns: 1fr; }
+}
+.calendar-left-section { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.calendar-right-section { position: sticky; top: 24px; min-width: 0; }
+
+/* Booked details panel */
+.booked-details-panel {
+  background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color); border-radius: 20px; padding: 24px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3); min-height: 480px;
+  display: flex; flex-direction: column;
+  animation: calFadeInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1); transition: all 0.3s ease;
+}
+body.light-mode .booked-details-panel { background: rgba(255, 255, 255, 0.85); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+
+.panel-header-section { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 16px; margin-bottom: 20px; }
+.panel-title { font-size: 18px; font-weight: 700; color: var(--text-primary); margin: 0; }
+.status-badge { background: rgba(59, 130, 246, 0.15); color: var(--primary-color); padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+.panel-empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; flex: 1; color: var(--text-secondary); padding: 40px 20px; }
+.panel-empty-icon { background: rgba(59, 130, 246, 0.1); color: var(--primary-color); width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; animation: calPulse 2s infinite; }
+.panel-body-section { display: flex; flex-direction: column; gap: 20px; flex: 1; }
+
+.patient-info-card { display: flex; align-items: center; gap: 16px; background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color); border-radius: 16px; padding: 16px; transition: all 0.3s; }
+body.light-mode .patient-info-card { background: rgba(0, 0, 0, 0.01); }
+.patient-info-card:hover { border-color: rgba(59, 130, 246, 0.3); background: rgba(255, 255, 255, 0.04); }
+.patient-avatar-large { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-color), #2563eb); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3); }
+.patient-meta-large { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.patient-meta-large h4 { margin: 0; font-size: 16px; font-weight: 700; color: var(--text-primary); }
+.patient-meta-large p { margin: 0; font-size: 13px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; }
+
+.specs-container { display: flex; flex-direction: column; gap: 14px; }
+.spec-row-item { display: flex; align-items: flex-start; gap: 14px; padding: 12px 16px; background: rgba(255,255,255,0.01); border: 1px solid var(--border-color); border-radius: 12px; transition: all 0.2s; }
+body.light-mode .spec-row-item { background: rgba(0,0,0,0.01); }
+.spec-row-item:hover { border-color: rgba(255,255,255,0.1); }
+body.light-mode .spec-row-item:hover { border-color: rgba(0,0,0,0.05); }
+.spec-icon-wrapper { color: var(--primary-color); margin-top: 2px; }
+.spec-text-details { display: flex; flex-direction: column; gap: 3px; }
+.spec-text-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-secondary); font-weight: 600; }
+.spec-text-value { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+
+.panel-action-buttons { display: flex; gap: 12px; margin-top: auto; padding-top: 20px; border-top: 1px solid var(--border-color); }
+.panel-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 16px; border-radius: 12px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; border: 1px solid var(--border-color); }
+.panel-btn.edit { background: rgba(59, 130, 246, 0.1); color: var(--primary-color); border-color: rgba(59, 130, 246, 0.25); }
+.panel-btn.edit:hover { background: var(--primary-color); color: white; border-color: var(--primary-color); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(59, 130, 246, 0.25); }
+.panel-btn.cancel { background: rgba(239, 68, 68, 0.1); color: #ef4444; border-color: rgba(239, 68, 68, 0.25); }
+.panel-btn.cancel:hover { background: #ef4444; color: white; border-color: #ef4444; transform: translateY(-2px); box-shadow: 0 4px 15px rgba(239, 68, 68, 0.25); }
+
+/* Causes grid */
+.causes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; margin-top: 8px; }
+.cause-card { background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color); border-radius: 14px; padding: 16px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; cursor: pointer; transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); text-align: center; }
+body.light-mode .cause-card { background: rgba(0, 0, 0, 0.01); }
+.cause-card:hover { transform: translateY(-3px); background: rgba(255, 255, 255, 0.06); border-color: rgba(59, 130, 246, 0.4); }
+body.light-mode .cause-card:hover { background: rgba(0, 0, 0, 0.03); }
+.cause-card.selected { background: rgba(59, 130, 246, 0.12) !important; border: 2px solid var(--primary-color) !important; color: var(--primary-color) !important; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.15); font-weight: 600; }
+.cause-card-icon { color: var(--text-secondary); transition: color 0.25s; background: rgba(255,255,255,0.03); width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-color); }
+.cause-card.selected .cause-card-icon { color: var(--primary-color); background: rgba(59, 130, 246, 0.1); border-color: rgba(59, 130, 246, 0.2); }
+.cause-card-label { font-size: 13px; line-height: 1.2; color: var(--text-primary); }
+.cause-card.add-new { border: 1px dashed rgba(16, 185, 129, 0.4); color: #10b981; background: rgba(16, 185, 129, 0.02); }
+.cause-card.add-new:hover { border-color: #10b981; background: rgba(16, 185, 129, 0.08); }
+.cause-card.add-new .cause-card-icon { color: #10b981; border-color: rgba(16, 185, 129, 0.2); }
+
+/* Patient selection */
+.patient-profile-card { display: flex; align-items: center; gap: 16px; background: rgba(59, 130, 246, 0.06); border: 1px solid rgba(59, 130, 246, 0.25); border-radius: 16px; padding: 16px; transition: all 0.3s; animation: calFadeInUp 0.3s ease; }
+.patient-avatar-circle { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-color), #2563eb); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; box-shadow: 0 4px 10px rgba(59, 130, 246, 0.25); }
+.patient-profile-meta { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.patient-profile-name { font-size: 15px; font-weight: 700; color: var(--text-primary); }
+.patient-profile-details { font-size: 12px; color: var(--text-secondary); display: flex; flex-wrap: wrap; gap: 8px; }
+.patient-option-item { display: flex; align-items: center; gap: 12px; padding: 10px 14px; cursor: pointer; border-radius: 8px; transition: all 0.2s; }
+.patient-option-item:hover { background: rgba(59, 130, 246, 0.1); transform: translateX(4px); }
+.patient-option-avatar { width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, 0.05); color: var(--text-secondary); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; border: 1px solid var(--border-color); }
+.patient-option-item:hover .patient-option-avatar { background: var(--primary-color); color: white; border-color: var(--primary-color); }
+.patient-option-info { display: flex; flex-direction: column; gap: 2px; }
+.patient-option-name { font-weight: 600; color: var(--text-primary); font-size: 14px; }
+.patient-option-sub { font-size: 11px; color: var(--text-secondary); }
+
+/* Calendar header & controls */
+.calendar-header-section {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 15px; flex-wrap: wrap;
+}
+.section-title { font-size: 15px; font-weight: 600; color: var(--text-secondary); margin-bottom: 15px; text-transform: uppercase; letter-spacing: 0.5px; }
+.workplace-filters-section { margin-bottom: 24px; }
+.workplace-cards-grid { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; }
+.workplace-filter-card { background: rgba(15, 23, 42, 0.45); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: all 0.3s; min-width: max-content; }
+body.light-mode .workplace-filter-card { background: rgba(255, 255, 255, 0.65); }
+.workplace-filter-card:hover { border-color: var(--primary-color); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.workplace-filter-card.active { background: var(--primary-color); border-color: var(--primary-color); color: white; box-shadow: 0 4px 15px rgba(59,130,246,0.3); }
+.workplace-filter-card.active .wp-card-address,
+.workplace-filter-card.active .wp-card-name { color: white; }
+.workplace-filter-card.active .wp-card-icon { color: white; background: rgba(255,255,255,0.2); }
+.wp-card-icon { width: 36px; height: 36px; border-radius: 10px; background: rgba(59, 130, 246, 0.15); color: var(--primary-color); display: flex; align-items: center; justify-content: center; }
+.wp-card-name { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 2px; }
+.wp-card-address { font-size: 12px; color: var(--text-secondary); }
+
+.calendar-main-card { background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(20px); border: 1px solid var(--border-color); border-radius: 20px; padding: 24px; box-shadow: 0 20px 50px -20px rgba(0,0,0,0.4); }
+body.light-mode .calendar-main-card { background: rgba(255, 255, 255, 0.85); box-shadow: 0 10px 40px rgba(0,0,0,0.05); }
+.calendar-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 15px; }
+.date-navigator { display: flex; align-items: center; gap: 12px; }
+.nav-btn { width: 40px; height: 40px; border-radius: 10px; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-color); color: var(--text-primary); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; }
+body.light-mode .nav-btn { background: rgba(0, 0, 0, 0.04); }
+.nav-btn:hover { background: var(--primary-color); color: white; border-color: var(--primary-color); }
+.current-date-label { font-size: 16.5px; font-weight: 700; color: var(--text-primary); min-width: 160px; text-align: center; }
+.today-btn { padding: 0 16px; height: 40px; border-radius: 10px; background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.3); color: var(--primary-color); font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.2s; }
+.today-btn:hover { background: var(--primary-color); color: white; }
+.view-toggle { display: flex; background: rgba(0, 0, 0, 0.2); padding: 4px; border-radius: 12px; border: 1px solid var(--border-color); }
+body.light-mode .view-toggle { background: rgba(0, 0, 0, 0.05); }
+.view-btn { padding: 8px 16px; border: none; background: transparent; color: var(--text-secondary); font-size: 14px; font-weight: 600; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+.view-btn.active { background: var(--primary-color); color: white; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3); }
+
+/* Month view */
+.month-calendar-layout { width: 100%; }
+.month-grid-wrapper { border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; background: rgba(0,0,0,0.1); }
+body.light-mode .month-grid-wrapper { background: rgba(255,255,255,0.4); }
+.weekdays-header { display: grid; grid-template-columns: repeat(7, 1fr); background: rgba(255, 255, 255, 0.03); border-bottom: 1px solid var(--border-color); text-align: center; padding: 12px 0; font-weight: 600; font-size: 13px; color: var(--text-secondary); }
+body.light-mode .weekdays-header { background: rgba(0, 0, 0, 0.02); }
+.days-grid { display: grid; grid-template-columns: repeat(7, 1fr); grid-auto-rows: minmax(120px, auto); }
+.day-cell { border-right: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 8px; display: flex; flex-direction: column; transition: all 0.2s; cursor: pointer; }
+.day-cell:nth-child(7n) { border-right: none; }
+.day-cell:hover { background: rgba(255, 255, 255, 0.02); }
+body.light-mode .day-cell:hover { background: rgba(0, 0, 0, 0.01); }
+.day-cell.other-month { opacity: 0.4; }
+.day-cell.today .day-num { background: var(--primary-color); color: white; border-radius: 50%; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; }
+.day-cell-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.day-num { font-weight: 700; font-size: 14px; color: var(--text-primary); }
+.day-cell-slots { display: flex; flex-direction: column; gap: 4px; }
+.month-slot-chip { display: flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer !important; pointer-events: all !important; transition: all 0.15s; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; user-select: none; }
+.month-slot-chip:hover { transform: scale(1.04); opacity: 0.9; }
+.month-slot-chip.available { background: rgba(16, 185, 129, 0.25) !important; color: #10b981 !important; border: 1px solid rgba(16, 185, 129, 0.5) !important; box-shadow: 0 1px 4px rgba(16, 185, 129, 0.2); }
+.month-slot-chip.booked { background: rgba(59, 130, 246, 0.2) !important; color: #3b82f6 !important; border: 1px solid rgba(59, 130, 246, 0.4) !important; }
+.chip-time { opacity: 0.8; font-size: 10px; }
+.chip-avail { color: #10b981; font-weight: 700; }
+.chip-patient { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.month-slot-more { font-size: 11px; color: var(--text-secondary); text-align: center; padding: 4px; cursor: pointer; border-radius: 6px; margin-top: 2px; font-weight: 600; }
+.month-slot-more:hover { background: rgba(255,255,255,0.05); color: var(--text-primary); }
+body.light-mode .month-slot-more:hover { background: rgba(0,0,0,0.05); }
+.day-cell-closed { font-size: 11px; color: var(--text-secondary); text-align: center; margin-top: auto; margin-bottom: auto; opacity: 0.5; font-weight: 600; }
+
+/* Week view */
+.week-calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; background: var(--border-color); border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; }
+.week-column { background: #0f172a; min-height: 500px; display: flex; flex-direction: column; }
+body.light-mode .week-column { background: #ffffff; }
+.week-column.today .week-day-date { color: var(--primary-color); }
+.week-column-header { text-align: center; padding: 12px 8px; border-bottom: 1px solid var(--border-color); background: rgba(255,255,255,0.02); }
+body.light-mode .week-column-header { background: rgba(0,0,0,0.01); }
+.week-day-name { font-size: 13px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; }
+.week-day-date { font-size: 17px; font-weight: 700; color: var(--text-primary); margin-top: 4px; }
+.week-slots-container { flex: 1; padding: 8px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
+.time-slot-card { border-radius: 10px; border: 1px solid transparent; overflow: hidden; transition: all 0.2s; cursor: pointer !important; pointer-events: all !important; display: flex; flex-direction: column; user-select: none; }
+.time-slot-card.available { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.35); }
+.time-slot-card.available:hover { background: rgba(16, 185, 129, 0.22); border-color: #10b981; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2); }
+.time-slot-card.booked { background: rgba(59, 130, 246, 0.1); border-color: rgba(59, 130, 246, 0.3); }
+.time-slot-card.booked:hover { background: rgba(59, 130, 246, 0.15); border-color: #3b82f6; transform: translateY(-2px); }
+.slot-header { padding: 6px 10px; font-size: 11px; font-weight: 700; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.time-slot-card.available .slot-header { color: #10b981; }
+.time-slot-card.booked .slot-header { color: #3b82f6; }
+.slot-body { padding: 8px 10px; font-size: 12px; }
+.slot-content-booked { display: flex; flex-direction: column; gap: 4px; }
+.slot-patient-name { font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slot-patient-details { font-size: 10px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slot-content-available { color: #10b981; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center; height: 100%; padding: 8px 0; letter-spacing: 0.3px; }
+
+/* Day view */
+.day-timeline-layout { max-width: 800px; margin: 0 auto; background: rgba(0,0,0,0.1); border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; }
+body.light-mode .day-timeline-layout { background: rgba(255,255,255,0.4); }
+.day-timeline-header { background: rgba(255,255,255,0.03); border-bottom: 1px solid var(--border-color); padding: 16px; font-weight: 700; font-size: 15px; text-align: center; }
+.day-timeline-slots { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.day-slot-row { display: flex; background: rgba(15, 23, 42, 0.4); border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden; transition: all 0.2s; cursor: pointer !important; pointer-events: all !important; user-select: none; }
+body.light-mode .day-slot-row { background: rgba(255,255,255,0.7); }
+.day-slot-row.available { border-left: 4px solid #10b981 !important; background: rgba(16, 185, 129, 0.04); }
+.day-slot-row.available:hover { border-color: #10b981; background: rgba(16, 185, 129, 0.1) !important; transform: translateX(4px); box-shadow: 0 4px 16px rgba(16, 185, 129, 0.15); }
+.day-slot-row.booked { border-left: 4px solid #3b82f6 !important; }
+.day-slot-row.booked:hover { transform: translateX(2px); }
+.day-slot-time { width: 140px; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-right: 1px solid var(--border-color); font-weight: 700; font-size: 14px; color: var(--text-primary); background: rgba(255,255,255,0.02); }
+.day-slot-content { flex: 1; padding: 20px; display: flex; align-items: center; }
+.day-slot-available-info { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; border: 2px dashed rgba(16, 185, 129, 0.4); border-radius: 10px; transition: all 0.2s; padding: 20px 0; }
+.day-slot-available-info:hover { border-color: #10b981; background: rgba(16, 185, 129, 0.12); }
+.ds-add-text { color: #10b981; font-weight: 700; font-size: 15px; letter-spacing: 0.3px; }
+.day-slot-booked-info { width: 100%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+.ds-info-main { display: flex; flex-direction: column; gap: 6px; }
+.ds-patient-name { font-size: 15px; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 8px; }
+.ds-patient-id { font-size: 12px; font-weight: 600; color: #3b82f6; background: rgba(59, 130, 246, 0.15); padding: 2px 6px; border-radius: 6px; }
+.ds-patient-phone { font-size: 13px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; }
+.ds-cause-badge { font-size: 13px; font-weight: 500; color: var(--text-primary); background: rgba(255,255,255,0.05); padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border-color); }
+body.light-mode .ds-cause-badge { background: rgba(0,0,0,0.03); }
+.ds-actions { display: flex; gap: 8px; }
+.ds-action-btn { display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid var(--border-color); background: transparent; color: var(--text-secondary); transition: all 0.2s; }
+.ds-action-btn:hover { background: rgba(255,255,255,0.1); color: var(--text-primary); }
+body.light-mode .ds-action-btn:hover { background: rgba(0,0,0,0.05); }
+.ds-action-btn.edit:hover { border-color: #3b82f6; color: #3b82f6; }
+.ds-action-btn.cancel:hover { border-color: #ef4444; color: #ef4444; }
+
+/* Modal */
+.modal-overlay { position: fixed !important; top: 0 !important; left: 0 !important; width: 100vw !important; height: 100vh !important; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(12px); z-index: 99999 !important; display: flex !important; justify-content: center; align-items: center; padding: 20px; }
+.modal-window { background: #1e293b; border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; width: 100%; max-width: 500px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.7); animation: calModalAppear 0.3s cubic-bezier(0.16, 1, 0.3, 1); max-height: 90vh; overflow-y: auto; }
+body.light-mode .modal-window { background: #ffffff; border-color: rgba(0,0,0,0.1); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+.modal-header { padding: 20px 24px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+.modal-title { font-size: 16.5px; font-weight: 700; color: var(--text-primary); }
+.close-btn { background: transparent; border: none; color: var(--text-secondary); cursor: pointer; width: 32px; height: 32px; border-radius: 8px; transition: all 0.2s; display: flex; align-items: center; justify-content: center; }
+.close-btn:hover { background: rgba(255,255,255,0.1); color: var(--text-primary); }
+.modal-body { padding: 24px; }
+.modal-info-summary { background: rgba(59, 130, 246, 0.05); border: 1px solid rgba(59, 130, 246, 0.2); border-radius: 12px; padding: 16px; margin-bottom: 24px; display: flex; flex-direction: column; gap: 8px; }
+.summary-row { display: flex; justify-content: space-between; font-size: 14px; }
+.summary-label { color: var(--text-secondary); }
+.summary-value { font-weight: 600; color: var(--text-primary); }
+.form-group { margin-bottom: 20px; position: relative; }
+.form-label { display: block; font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; }
+.form-input-select,
+.patient-search-input { width: 100%; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-color); border-radius: 12px; padding: 14px 16px; color: var(--text-primary); font-size: 14px; transition: all 0.2s; }
+.patient-search-input { padding-left: 44px; }
+body.light-mode .form-input-select,
+body.light-mode .patient-search-input { background: rgba(0, 0, 0, 0.02); }
+.form-input-select:focus,
+.patient-search-input:focus { border-color: var(--primary-color); outline: none; box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+.patient-search-icon { position: absolute; top: 16px; left: 16px; color: var(--text-secondary); }
+.patient-dropdown-list { position: absolute; top: calc(100% + 4px); left: 0; right: 0; background: #1e293b; border: 1px solid var(--border-color); border-radius: 12px; max-height: 220px; overflow-y: auto; z-index: 100; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3); padding: 4px; }
+body.light-mode .patient-dropdown-list { background: #ffffff; }
+.patient-dropdown-item { padding: 12px 16px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; border-radius: 8px; margin-bottom: 2px; }
+.patient-dropdown-item:hover { background: rgba(59, 130, 246, 0.1); }
+.patient-dropdown-name { font-weight: 600; color: var(--text-primary); font-size: 14px; }
+.patient-dropdown-details { color: var(--text-secondary); font-size: 12px; }
+.selected-patient-badge { background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 12px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
+.selected-patient-info { display: flex; flex-direction: column; gap: 4px; }
+.clear-patient-btn { color: var(--text-secondary); cursor: pointer; background: rgba(255,255,255,0.1); border: none; padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 4px; transition: all 0.2s; }
+.clear-patient-btn:hover { background: #ef4444; color: white; }
+.modal-footer { padding: 20px 24px; border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end; gap: 12px; background: rgba(0,0,0,0.1); }
+body.light-mode .modal-footer { background: rgba(0,0,0,0.02); }
+.btn-cancel { background: transparent; border: 1px solid var(--border-color); color: var(--text-primary); padding: 12px 24px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.btn-cancel:hover { background: rgba(255,255,255,0.05); }
+.btn-confirm { background: var(--primary-color); color: white; border: none; padding: 12px 24px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3); transition: all 0.2s; }
+.btn-confirm:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4); }
+
+/* Animations */
+@keyframes calFadeInUp   { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes calFadeInRight { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes calPulse { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); } 70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(59, 130, 246, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); } }
+@keyframes calModalAppear { from { opacity: 0; transform: scale(0.95) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }

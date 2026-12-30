@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Build files
+dist/
+build/
+coverage/
+
+# Uploaded files
+uploads/
+backend/uploads/
+
+# Database files and backups
+*.bak
+*.mdf
+*.ldf
+*.ndf
+*.sqlite
+*.db
+*.sql
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Internal planning documents
+/*STITCH*.md
+/UIUX_BRIEF*.md
+/DCMS_PAGES*.md

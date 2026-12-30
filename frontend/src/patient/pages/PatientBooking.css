@@ -1,0 +1,628 @@
+/* ── PatientBooking.css ──────────────────────────────────────────────────────
+   Modern animated booking page. Patient-facing, read-safe.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* ══════════════════════════════════════
+   KEYFRAMES
+   ══════════════════════════════════════ */
+@keyframes pbk-rise {
+  from { opacity:0; transform:translateY(16px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes pbk-fade {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+@keyframes pbk-pop {
+  0%   { opacity:0; transform:scale(0.88); }
+  70%  { transform:scale(1.03); }
+  100% { opacity:1; transform:scale(1); }
+}
+@keyframes pbk-slide-up {
+  from { opacity:0; transform:translateY(24px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes pbk-slide-in-right {
+  from { opacity:0; transform:translateX(20px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+@keyframes pbk-panel-in {
+  from { opacity:0; transform:translateY(30px) scale(0.97); }
+  to   { opacity:1; transform:translateY(0) scale(1); }
+}
+@keyframes pbk-success-in {
+  0%   { opacity:0; transform:scale(0.7); }
+  60%  { transform:scale(1.12); }
+  100% { opacity:1; transform:scale(1); }
+}
+@keyframes pbk-spin {
+  to { transform:rotate(360deg); }
+}
+@keyframes pbk-dot-bounce {
+  0%,100% { transform:translateY(0); }
+  50%      { transform:translateY(-3px); }
+}
+@keyframes pbk-month-cell-in {
+  from { opacity:0; transform:scale(0.8); }
+  to   { opacity:1; transform:scale(1); }
+}
+
+/* ══════════════════════════════════════
+   WRAP
+   ══════════════════════════════════════ */
+.pbk-wrap {
+  display:flex; flex-direction:column; gap:24px;
+  animation:pbk-rise 0.4s cubic-bezier(0.16,1,0.3,1) both;
+}
+.pbk-title { margin:0; font-size:22px; font-weight:700; color:var(--text-primary); }
+.pbk-sub   { margin:4px 0 0; font-size:13px; color:var(--text-secondary); }
+.pbk-header { display:flex; flex-direction:column; gap:4px; }
+
+/* ══════════════════════════════════════
+   CLINIC CARDS
+   ══════════════════════════════════════ */
+.pbk-clinic-row {
+  display:flex; gap:10px; flex-wrap:wrap;
+}
+.pbk-clinic-card {
+  display:flex; flex-direction:column; align-items:flex-start; gap:3px;
+  padding:12px 16px; min-width:140px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border-color);
+  border-radius:12px; cursor:pointer;
+  transition:border-color 0.22s, background 0.22s, transform 0.22s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.22s;
+  animation:pbk-pop 0.38s cubic-bezier(0.16,1,0.3,1) both;
+  text-align:left;
+}
+.light-mode .pbk-clinic-card { background:#fff; box-shadow:0 1px 4px rgba(0,0,0,0.06); }
+.pbk-clinic-card:hover {
+  border-color:rgba(56,189,248,0.5);
+  background:rgba(56,189,248,0.06);
+  transform:translateY(-3px);
+  box-shadow:0 8px 24px rgba(56,189,248,0.12);
+}
+.pbk-clinic-card.active {
+  border-color:#38bdf8;
+  background:rgba(56,189,248,0.1);
+  transform:translateY(-2px);
+  box-shadow:0 6px 20px rgba(56,189,248,0.18);
+}
+.pbk-clinic-icon { color:#38bdf8; margin-bottom:2px; }
+.pbk-clinic-card.active .pbk-clinic-icon { color:#38bdf8; }
+.pbk-clinic-name { font-size:14px; font-weight:700; color:var(--text-primary); }
+.pbk-clinic-card.active .pbk-clinic-name { color:#38bdf8; }
+.pbk-clinic-loc  { font-size:11px; color:var(--text-secondary); }
+
+/* ══════════════════════════════════════
+   PROMPT (no clinic selected)
+   ══════════════════════════════════════ */
+.pbk-prompt-card {
+  display:flex; flex-direction:column; align-items:center; gap:12px;
+  padding:48px 24px;
+  background:rgba(255,255,255,0.02);
+  border:1px dashed var(--border-color);
+  border-radius:16px; color:var(--text-secondary);
+  font-size:14px; text-align:center;
+  animation:pbk-fade 0.4s ease both;
+}
+.pbk-prompt-icon { color:rgba(56,189,248,0.35); }
+
+/* ══════════════════════════════════════
+   CONTROLS ROW
+   ══════════════════════════════════════ */
+.pbk-controls {
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+}
+
+/* View switcher */
+.pbk-view-switcher {
+  display:flex; gap:2px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--border-color);
+  border-radius:10px; padding:3px;
+}
+.light-mode .pbk-view-switcher { background:rgba(0,0,0,0.04); }
+.pbk-view-btn {
+  padding:5px 14px; border:none; border-radius:7px; background:transparent;
+  color:var(--text-secondary); font-size:13px; font-weight:600; cursor:pointer;
+  transition:background 0.2s, color 0.2s, transform 0.15s;
+}
+.pbk-view-btn:hover:not(.active) { color:var(--text-primary); }
+.pbk-view-btn.active {
+  background:var(--primary-color); color:#fff;
+  transform:scale(1.03);
+  box-shadow:0 2px 8px rgba(59,130,246,0.3);
+}
+
+/* Navigation */
+.pbk-nav-group {
+  display:flex; align-items:center; gap:4px;
+}
+.pbk-nav-btn {
+  width:32px; height:32px; display:flex; align-items:center; justify-content:center;
+  border:1px solid var(--border-color); border-radius:8px; background:transparent;
+  color:var(--text-secondary); cursor:pointer;
+  transition:border-color 0.18s, color 0.18s, transform 0.15s cubic-bezier(0.34,1.56,0.64,1);
+}
+.pbk-nav-btn:hover  { border-color:var(--primary-color); color:var(--primary-color); transform:scale(1.1); }
+.pbk-nav-btn:active { transform:scale(0.9); }
+.pbk-nav-today {
+  padding:5px 12px; border:1px solid var(--border-color); border-radius:8px; background:transparent;
+  color:var(--text-secondary); font-size:12px; font-weight:600; cursor:pointer;
+  transition:border-color 0.18s, color 0.18s;
+}
+.pbk-nav-today:hover { border-color:var(--primary-color); color:var(--primary-color); }
+
+.pbk-period-label {
+  font-size:14px; font-weight:600; color:var(--text-primary);
+  margin-left:4px;
+}
+
+/* ══════════════════════════════════════
+   LEGEND
+   ══════════════════════════════════════ */
+.pbk-legend {
+  display:flex; gap:16px; flex-wrap:wrap; align-items:center;
+  padding: 8px 12px;
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.04);
+  border-radius:10px;
+}
+.pbk-legend-item {
+  display:flex; align-items:center; gap:6px;
+  font-size:12px; color:var(--text-secondary);
+}
+.pbk-legend-pip {
+  width:10px; height:10px; border-radius:50%;
+}
+.pbk-legend-pip.available { background:rgba(34,197,94,0.9); box-shadow:0 0 5px rgba(34,197,94,0.5); }
+.pbk-legend-pip.booked    { background:rgba(239,68,68,0.8); }
+.pbk-legend-pip.mine      { background:rgba(56,189,248,0.9); box-shadow:0 0 5px rgba(56,189,248,0.5); }
+
+/* ══════════════════════════════════════
+   LOADING
+   ══════════════════════════════════════ */
+.pbk-loading {
+  display:flex; justify-content:center; padding:48px;
+}
+.pbk-spinner {
+  width:28px; height:28px; border-radius:50%;
+  border:3px solid rgba(56,189,248,0.15);
+  border-top-color:#38bdf8;
+  animation:pbk-spin 0.7s linear infinite;
+  display:block;
+}
+
+/* ══════════════════════════════════════
+   CALENDAR WRAPPER (shared clip)
+   ══════════════════════════════════════ */
+.pbk-calendar-wrap {
+  background:rgba(255,255,255,0.02);
+  border:1px solid var(--border-color);
+  border-radius:14px;
+  overflow:hidden;
+  overflow-x:auto;
+}
+.light-mode .pbk-calendar-wrap { background:#fff; box-shadow:0 1px 4px rgba(0,0,0,0.06); }
+
+/* ══════════════════════════════════════
+   DAY VIEW
+   ══════════════════════════════════════ */
+.pbk-day-view {
+  padding:16px;
+  animation:pbk-fade 0.25s ease both;
+}
+.pbk-day-view-header {
+  display:flex; align-items:center; gap:10px; margin-bottom:16px;
+  padding-bottom:12px; border-bottom:1px solid var(--border-color);
+}
+.pbk-day-view-name { font-size:16px; font-weight:700; color:var(--text-primary); }
+.pbk-day-view-date { font-size:13px; color:var(--text-secondary); }
+.pbk-today-pip {
+  font-size:10px; font-weight:700; color:#38bdf8;
+  background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.3);
+  padding:2px 8px; border-radius:8px;
+}
+.pbk-day-view-header.is-today .pbk-day-view-name { color:#38bdf8; }
+
+.pbk-day-slots {
+  display:flex; flex-direction:column; gap:8px;
+}
+.pbk-day-slot {
+  display:flex; align-items:center; gap:10px;
+  padding:12px 16px; border-radius:10px;
+  border:1px solid transparent; cursor:default;
+  animation:pbk-slide-up 0.3s cubic-bezier(0.16,1,0.3,1) both;
+  transition:transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s;
+}
+.pbk-slot-time  { font-size:14px; font-weight:700; color:var(--text-primary); min-width:42px; }
+.pbk-slot-dash  { color:var(--text-secondary); }
+.pbk-slot-label { margin-left:auto; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.4px; }
+
+.pbk-day-slot.available {
+  background:rgba(34,197,94,0.06); border-color:rgba(34,197,94,0.25); cursor:pointer;
+}
+.pbk-day-slot.available .pbk-slot-label { color:#22c55e; }
+.pbk-day-slot.available:hover {
+  background:rgba(34,197,94,0.14); border-color:#22c55e;
+  transform:translateX(4px) scale(1.01);
+  box-shadow:0 4px 16px rgba(34,197,94,0.15);
+}
+.pbk-day-slot.available.selected {
+  background:rgba(56,189,248,0.1); border-color:#38bdf8;
+  transform:translateX(6px);
+  box-shadow:0 4px 18px rgba(56,189,248,0.2);
+}
+.pbk-day-slot.booked {
+  background:rgba(239,68,68,0.04); border-color:rgba(239,68,68,0.2);
+}
+.pbk-day-slot.booked .pbk-slot-label { color:#ef4444; }
+.pbk-day-slot.mine {
+  background:rgba(56,189,248,0.07); border-color:rgba(56,189,248,0.3);
+}
+.pbk-day-slot.mine .pbk-slot-label { color:#38bdf8; }
+/* Day: past unbooked — matches DoctorCalendar "Time Passed" (gray, not-allowed) */
+.pbk-day-slot.past {
+  opacity:0.5; cursor:not-allowed;
+  background:rgba(100,116,139,0.05); border-color:rgba(100,116,139,0.2);
+}
+.pbk-day-slot.past .pbk-slot-label { color:#64748b; }
+/* Day: mine-past — matches DoctorCalendar "Inactive" (red-tinted, own past booking) */
+.pbk-day-slot.mine-past {
+  background:rgba(239,68,68,0.07); border-color:rgba(239,68,68,0.3); cursor:default;
+}
+.pbk-day-slot.mine-past .pbk-slot-time  { color:#ef4444; }
+.pbk-day-slot.mine-past .pbk-slot-label { color:#ef4444; font-size:9px; }
+
+.pbk-no-slots {
+  padding:32px; text-align:center;
+  font-size:14px; color:var(--text-secondary); font-style:italic;
+}
+
+/* ══════════════════════════════════════
+   WEEK VIEW
+   ══════════════════════════════════════ */
+.pbk-week-grid {
+  display:grid; grid-template-columns:repeat(7,1fr); gap:0;
+  min-width:560px;
+  animation:pbk-fade 0.25s ease both;
+}
+.pbk-week-col {
+  border-right:1px solid var(--border-color);
+  padding:0;
+}
+.pbk-week-col:last-child { border-right:none; }
+.pbk-week-col.is-today { background:rgba(56,189,248,0.03); }
+
+.pbk-week-col-header {
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+  padding:10px 4px;
+  border-bottom:1px solid var(--border-color);
+  background:rgba(255,255,255,0.02);
+}
+.pbk-week-day-name { font-size:10px; font-weight:700; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.5px; }
+.pbk-week-day-num  { font-size:18px; font-weight:700; color:var(--text-primary); line-height:1; }
+.pbk-week-day-num.today-num {
+  color:#fff; background:#38bdf8;
+  width:30px; height:30px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:15px;
+  box-shadow:0 0 10px rgba(56,189,248,0.5);
+}
+
+.pbk-week-slots {
+  display:flex; flex-direction:column; gap:4px; padding:8px 5px;
+  min-height:60px;
+}
+.pbk-closed-label {
+  font-size:10px; color:var(--text-secondary); text-align:center; padding:8px 0; opacity:0.5;
+}
+
+.pbk-wslot {
+  border-radius:7px; padding:5px 3px;
+  font-size:11px; font-weight:600; text-align:center;
+  border:1px solid transparent; cursor:default;
+  animation:pbk-pop 0.3s cubic-bezier(0.16,1,0.3,1) both;
+  transition:transform 0.18s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.18s;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.pbk-wslot.available {
+  background:rgba(34,197,94,0.1); border-color:rgba(34,197,94,0.35); color:#22c55e; cursor:pointer;
+}
+.pbk-wslot.available:hover {
+  background:rgba(34,197,94,0.22); border-color:#22c55e;
+  transform:scale(1.07); box-shadow:0 3px 10px rgba(34,197,94,0.25);
+}
+.pbk-wslot.available:active { transform:scale(0.95); }
+.pbk-wslot.available.selected {
+  background:rgba(56,189,248,0.18); border-color:#38bdf8; color:#38bdf8;
+  transform:scale(1.07); box-shadow:0 3px 12px rgba(56,189,248,0.3);
+}
+.pbk-wslot.booked {
+  background:rgba(239,68,68,0.07); border-color:rgba(239,68,68,0.25); color:#f87171;
+}
+.pbk-wslot.mine {
+  background:rgba(56,189,248,0.1); border-color:rgba(56,189,248,0.35); color:#38bdf8;
+}
+/* Week: past unbooked — gray, not-allowed */
+.pbk-wslot.past { opacity:0.3; font-size:10px; cursor:not-allowed; }
+/* Week: mine-past — red "Inactive" */
+.pbk-wslot.mine-past {
+  background:rgba(239,68,68,0.1); border-color:rgba(239,68,68,0.3); color:#ef4444;
+}
+
+/* ══════════════════════════════════════
+   MONTH VIEW
+   ══════════════════════════════════════ */
+.pbk-month-grid {
+  padding:12px;
+  animation:pbk-fade 0.25s ease both;
+}
+.pbk-month-headers {
+  display:grid; grid-template-columns:repeat(7,1fr);
+  margin-bottom:6px;
+}
+.pbk-month-dow {
+  text-align:center; font-size:10px; font-weight:700;
+  color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.5px; padding:4px 0;
+}
+.pbk-month-cells {
+  display:grid; grid-template-columns:repeat(7,1fr); gap:4px;
+}
+.pbk-month-cell {
+  position:relative;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  aspect-ratio:1/1; border-radius:10px;
+  border:1px solid transparent; cursor:default;
+  animation:pbk-month-cell-in 0.25s cubic-bezier(0.16,1,0.3,1) both;
+  transition:background 0.18s, border-color 0.18s, transform 0.18s cubic-bezier(0.34,1.56,0.64,1);
+  min-height:40px; max-height:60px;
+}
+.pbk-month-cell.empty { pointer-events:none; }
+.pbk-month-cell.is-past { opacity:0.35; }
+.pbk-month-cell.has-slots {
+  border-color:rgba(34,197,94,0.2); cursor:pointer;
+  background:rgba(34,197,94,0.04);
+}
+.pbk-month-cell.has-slots:hover {
+  background:rgba(34,197,94,0.12); border-color:#22c55e;
+  transform:scale(1.08); box-shadow:0 4px 14px rgba(34,197,94,0.2);
+}
+.pbk-month-cell.is-today {
+  border-color:#38bdf8 !important;
+  background:rgba(56,189,248,0.08) !important;
+}
+.pbk-month-cell-num {
+  font-size:14px; font-weight:600; color:var(--text-primary); line-height:1;
+}
+.pbk-month-cell.is-today .pbk-month-cell-num { color:#38bdf8; font-weight:800; }
+.pbk-month-cell.is-past .pbk-month-cell-num  { color:var(--text-secondary); }
+.pbk-month-dots {
+  display:flex; gap:3px; margin-top:4px;
+}
+.pbk-mdot {
+  width:5px; height:5px; border-radius:50%;
+  animation:pbk-dot-bounce 1.2s ease infinite;
+}
+.pbk-mdot.available  { background:#22c55e; box-shadow:0 0 4px rgba(34,197,94,0.7); }
+.pbk-mdot.mine       { background:#38bdf8; box-shadow:0 0 4px rgba(56,189,248,0.7); }
+/* mine-past dot — red, matches DoctorCalendar "Inactive" past booking indicator */
+.pbk-mdot.mine-past  { background:#ef4444; box-shadow:0 0 4px rgba(239,68,68,0.7); }
+
+/* ══════════════════════════════════════
+   BOOKING PANEL
+   ══════════════════════════════════════ */
+.pbk-book-panel {
+  background:rgba(56,189,248,0.04);
+  border:1px solid rgba(56,189,248,0.3);
+  border-radius:16px; overflow:hidden;
+  animation:pbk-panel-in 0.35s cubic-bezier(0.16,1,0.3,1) both;
+  box-shadow:0 8px 32px rgba(56,189,248,0.1);
+}
+.pbk-book-panel-inner { padding:20px; }
+
+/* Panel header */
+.pbk-panel-head {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:16px;
+}
+.pbk-panel-title {
+  font-size:16px; font-weight:700; color:var(--text-primary);
+}
+.pbk-panel-close {
+  width:28px; height:28px; display:flex; align-items:center; justify-content:center;
+  border:none; background:rgba(255,255,255,0.06); border-radius:7px;
+  color:var(--text-secondary); cursor:pointer;
+  transition:background 0.15s, color 0.15s;
+}
+.pbk-panel-close:hover { background:rgba(239,68,68,0.12); color:#ef4444; }
+
+/* Summary info rows */
+.pbk-panel-summary {
+  display:flex; flex-direction:column; gap:8px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:10px; padding:12px 14px;
+  margin-bottom:16px;
+}
+.pbk-panel-info-row {
+  display:flex; align-items:center; gap:8px;
+  font-size:13px; color:var(--text-secondary);
+}
+.pbk-panel-info-row svg { color:#38bdf8; flex-shrink:0; }
+
+/* Cause section */
+.pbk-panel-field { display:flex; flex-direction:column; gap:8px; margin-bottom:12px; }
+.pbk-panel-label {
+  font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;
+  color:var(--text-secondary);
+}
+
+/* Cause pills */
+.pbk-cause-pills { display:flex; gap:7px; flex-wrap:wrap; }
+.pbk-cause-pill {
+  padding:6px 14px; border-radius:20px;
+  border:1px solid var(--border-color); background:transparent;
+  color:var(--text-secondary); font-size:13px; font-weight:500; cursor:pointer;
+  transition:border-color 0.2s, background 0.2s, color 0.2s, transform 0.15s cubic-bezier(0.34,1.56,0.64,1);
+}
+.pbk-cause-pill:hover {
+  border-color:rgba(56,189,248,0.5); color:var(--text-primary);
+  transform:translateY(-1px);
+}
+.pbk-cause-pill.active {
+  background:rgba(56,189,248,0.15); border-color:#38bdf8; color:#38bdf8;
+  font-weight:600; transform:translateY(-2px);
+  box-shadow:0 3px 10px rgba(56,189,248,0.2);
+}
+.pbk-no-cause { font-size:12px; color:var(--text-secondary); font-style:italic; margin:0; }
+
+/* Note textarea */
+.pbk-note-input {
+  width:100%; box-sizing:border-box;
+  padding:9px 12px; border-radius:8px;
+  border:1px solid var(--border-color); background:rgba(255,255,255,0.04);
+  color:var(--text-primary); font-size:13px; resize:none;
+  transition:border-color 0.18s;
+  font-family:inherit;
+}
+.pbk-note-input:focus { outline:none; border-color:#38bdf8; }
+.light-mode .pbk-note-input { background:#f8fafc; color:#0f172a; }
+
+/* Error */
+.pbk-book-err {
+  display:flex; align-items:center; gap:7px;
+  padding:8px 12px; border-radius:8px;
+  background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.2);
+  color:#ef4444; font-size:13px;
+}
+
+/* Actions */
+.pbk-panel-actions { display:flex; gap:10px; margin-top:4px; }
+.pbk-confirm-btn {
+  flex:1; padding:11px; border-radius:10px; border:none;
+  background:linear-gradient(135deg,#0ea5e9,#38bdf8);
+  color:#fff; font-size:14px; font-weight:700; cursor:pointer;
+  transition:opacity 0.2s, transform 0.15s;
+  box-shadow:0 4px 14px rgba(56,189,248,0.3);
+}
+.pbk-confirm-btn:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 6px 20px rgba(56,189,248,0.4); }
+.pbk-confirm-btn:active:not(:disabled) { transform:scale(0.97); }
+.pbk-confirm-btn:disabled { opacity:0.45; cursor:not-allowed; }
+.pbk-cancel-btn {
+  padding:11px 18px; border-radius:10px;
+  border:1px solid var(--border-color); background:transparent;
+  color:var(--text-secondary); font-size:14px; font-weight:600; cursor:pointer;
+  transition:border-color 0.18s, color 0.18s;
+}
+.pbk-cancel-btn:hover:not(:disabled) { border-color:#ef4444; color:#ef4444; }
+
+/* Success message */
+.pbk-success-msg {
+  display:flex; flex-direction:column; align-items:center; gap:12px;
+  padding:32px 24px; text-align:center;
+  font-size:18px; font-weight:700; color:#22c55e;
+  animation:pbk-success-in 0.5s cubic-bezier(0.16,1,0.3,1) both;
+}
+.pbk-success-icon {
+  color:#22c55e;
+  animation:pbk-success-in 0.6s cubic-bezier(0.16,1,0.3,1) both;
+  filter:drop-shadow(0 0 12px rgba(34,197,94,0.5));
+}
+
+/* ══════════════════════════════════════
+   MY BOOKINGS SECTION
+   ══════════════════════════════════════ */
+.pbk-my-bookings {
+  display:flex; flex-direction:column; gap:10px;
+  border-top:1px solid var(--border-color); padding-top:20px;
+}
+.pbk-my-title {
+  display:flex; align-items:center; gap:7px;
+  font-size:13px; font-weight:700; text-transform:uppercase;
+  letter-spacing:0.5px; color:var(--text-secondary);
+}
+.pbk-my-empty {
+  font-size:13px; color:var(--text-secondary); font-style:italic; margin:0; padding:8px 0;
+}
+.pbk-my-list { display:flex; flex-direction:column; gap:8px; }
+
+/* Sub-section labels: "Upcoming" / "Past" */
+.pbk-my-sub-label {
+  font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;
+  padding:4px 0; margin-top:4px;
+}
+.pbk-my-sub-upcoming { color:#38bdf8; }
+.pbk-my-sub-past     { color:#64748b; }
+
+/* Upcoming booking item */
+.pbk-my-item {
+  display:flex; align-items:center; gap:14px;
+  padding:12px 16px; border-radius:12px;
+  animation:pbk-slide-in-right 0.35s cubic-bezier(0.16,1,0.3,1) both;
+  transition:transform 0.2s;
+}
+.pbk-my-item:hover { transform:translateX(3px); }
+
+.pbk-my-item-upcoming {
+  background:rgba(56,189,248,0.05);
+  border:1px solid rgba(56,189,248,0.2);
+}
+/* Past booking item — matches DoctorCalendar "Inactive" red style */
+.pbk-my-item-past {
+  background:rgba(239,68,68,0.04);
+  border:1px solid rgba(239,68,68,0.18);
+  opacity:0.8;
+}
+
+.pbk-my-date {
+  display:flex; flex-direction:column; align-items:center; gap:1px;
+  min-width:42px;
+}
+.pbk-my-day { font-size:10px; font-weight:700; color:#38bdf8; text-transform:uppercase; }
+.pbk-my-item-past .pbk-my-day { color:#64748b; }
+.pbk-my-num { font-size:22px; font-weight:800; color:var(--text-primary); line-height:1; }
+.pbk-my-date-past .pbk-my-num { color:#64748b; }
+.pbk-my-mon { font-size:10px; color:var(--text-secondary); }
+
+.pbk-my-info { display:flex; flex-direction:column; gap:3px; flex:1; }
+.pbk-my-time   { font-size:13px; font-weight:600; color:var(--text-primary); }
+.pbk-my-cause  { font-size:12px; color:var(--text-secondary); }
+.pbk-my-clinic { font-size:11px; color:var(--text-secondary); font-style:italic; }
+
+.pbk-my-confirmed {
+  font-size:18px; color:#22c55e; font-weight:700;
+  filter:drop-shadow(0 0 6px rgba(34,197,94,0.5));
+}
+/* Past badge — matches DoctorCalendar "Inactive" label */
+.pbk-my-past-badge {
+  font-size:9.5px; font-weight:700; white-space:nowrap;
+  background:rgba(239,68,68,0.12); color:#ef4444;
+  border:1px solid rgba(239,68,68,0.3);
+  padding:2px 7px; border-radius:5px; flex-shrink:0;
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════ */
+@media (max-width:900px) {
+  .pbk-week-grid { min-width:500px; }
+}
+@media (max-width:768px) {
+  .pbk-wrap       { gap:18px; }
+  .pbk-controls   { gap:8px; }
+  .pbk-period-label { display:none; }
+  .pbk-calendar-wrap { border-radius:10px; }
+  .pbk-clinic-card { min-width:120px; }
+}
+@media (max-width:480px) {
+  .pbk-clinic-row { gap:7px; }
+  .pbk-clinic-card { padding:10px 12px; min-width:100px; }
+  .pbk-clinic-name { font-size:12px; }
+  .pbk-week-grid  { min-width:420px; }
+  .pbk-wslot      { font-size:10px; padding:4px 2px; }
+  .pbk-book-panel-inner { padding:14px; }
+  .pbk-cause-pill { font-size:12px; padding:5px 10px; }
+  .pbk-my-item    { padding:10px 12px; gap:10px; }
+  .pbk-title      { font-size:18px; }
+}

@@ -1,0 +1,214 @@
+/* ── PatientLab.css ──────────────────────────────────────────────────────────
+   Mirrors DoctorPatients Lab/Prescription display. Read-only.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.plab2-wrap   { display:flex; flex-direction:column; gap:20px; animation:plab2-rise 0.35s cubic-bezier(0.16,1,0.3,1) both; }
+@keyframes plab2-rise { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+.plab2-header { display:flex; flex-direction:column; gap:4px; }
+.plab2-title  { margin:0; font-size:22px; font-weight:700; color:var(--text-primary); }
+.plab2-sub    { margin:0; font-size:13px; color:var(--text-secondary); }
+
+/* ── Tabs ── */
+.plab2-tabs { display:flex; gap:2px; border-bottom:1px solid var(--border-color); }
+.plab2-tab  {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:8px 18px; border:none; background:transparent;
+  color:var(--text-secondary); font-size:14px; font-weight:600; cursor:pointer;
+  border-bottom:2px solid transparent; margin-bottom:-1px; transition:color 0.2s, border-color 0.2s;
+}
+.plab2-tab.active { color:var(--primary-color); border-bottom-color:var(--primary-color); }
+.plab2-tab:hover:not(.active) { color:var(--text-primary); }
+.plab2-tab-badge {
+  font-size:10px; font-weight:700;
+  background:rgba(255,255,255,0.08); color:var(--text-secondary);
+  padding:1px 6px; border-radius:8px;
+}
+.plab2-tab.active .plab2-tab-badge { background:rgba(59,130,246,0.14); color:var(--primary-color); }
+
+/* ── Section header ── */
+.plab2-section { display:flex; flex-direction:column; gap:12px; }
+.plab2-section-title {
+  display:flex; align-items:center; gap:8px;
+  font-size:12.5px; font-weight:700; color:#c084fc;
+  border-bottom:1px solid rgba(168,85,247,0.12); padding-bottom:10px;
+}
+.plab2-section-count {
+  font-size:10px; background:rgba(168,85,247,0.1); color:#a855f7;
+  padding:1px 6px; border-radius:8px; font-weight:600;
+}
+
+/* ── Card list ── */
+.plab2-list { display:flex; flex-direction:column; gap:8px; }
+.plab2-empty {
+  color:var(--text-secondary); font-size:14px; text-align:center;
+  padding:50px 20px; font-style:italic;
+  background:rgba(255,255,255,0.01); border:1px dashed rgba(255,255,255,0.06); border-radius:12px;
+}
+
+/* ════════════════════════════════
+   LAB REQUEST CARD
+   matches DoctorPatients labWorks history style
+   ════════════════════════════════ */
+.plab2-lab-card {
+  background:rgba(168,85,247,0.03);
+  border:1px solid rgba(168,85,247,0.1);
+  border-radius:9px; padding:10px 12px;
+  display:flex; flex-direction:column; gap:5px;
+  animation:plab2-rise 0.38s cubic-bezier(0.16,1,0.3,1) both;
+  transition:border-color 0.2s, box-shadow 0.2s;
+}
+.light-mode .plab2-lab-card { background:rgba(168,85,247,0.02); box-shadow:0 1px 4px rgba(0,0,0,0.06); }
+.plab2-lab-card:hover { border-color:rgba(168,85,247,0.25); box-shadow:0 4px 14px rgba(168,85,247,0.08); }
+
+.plab2-lab-head {
+  display:flex; justify-content:space-between; align-items:center; gap:8px;
+}
+.plab2-lab-tooth {
+  font-size:12.5px; font-weight:700; color:#f8fafc;
+}
+.plab2-lab-status {
+  font-size:9px; font-weight:700; padding:1px 6px; border-radius:5px; white-space:nowrap; flex-shrink:0;
+}
+.plab2-lab-service {
+  font-size:11.5px; color:#38bdf8; font-weight:600;
+}
+.plab2-lab-info {
+  display:flex; flex-direction:column; gap:2px;
+  font-size:11px; color:#94a3b8;
+}
+.plab2-lab-info strong { color:#cbd5e1; }
+.plab2-lab-dates {
+  display:flex; gap:14px; flex-wrap:wrap;
+  font-size:10.5px; color:#64748b;
+}
+.plab2-lab-note {
+  font-size:10.5px; color:#475569; font-style:italic;
+  padding-top:3px; border-top:1px solid rgba(255,255,255,0.04);
+}
+
+/* ════════════════════════════════
+   PRESCRIPTION CARD
+   matches DoctorPatients prescription card style
+   ════════════════════════════════ */
+.plab2-rx-card {
+  border-radius:12px; padding:16px;
+  display:flex; flex-direction:column; gap:12px;
+  animation:plab2-rise 0.38s cubic-bezier(0.16,1,0.3,1) both;
+  transition:transform 0.2s, box-shadow 0.2s;
+}
+.plab2-rx-card:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,0,0,0.12); }
+.light-mode .plab2-rx-card { box-shadow:0 1px 4px rgba(0,0,0,0.06); }
+
+/* Card header */
+.plab2-rx-head {
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;
+  border-bottom:1px solid rgba(255,255,255,0.04); padding-bottom:8px;
+}
+.light-mode .plab2-rx-head { border-bottom-color:rgba(0,0,0,0.06); }
+.plab2-rx-head-left {
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+}
+.plab2-rx-id {
+  font-size:13px; font-weight:600; color:#f8fafc;
+}
+.plab2-rx-type-badge {
+  font-size:9.5px; font-weight:600; padding:1px 6px; border-radius:4px;
+}
+.plab2-rx-date { font-size:11px; color:#64748b; }
+
+/* ── Lab Request list (modern format) ── */
+.plab2-lab-req-list { display:flex; flex-direction:column; gap:8px; }
+.plab2-req-item {
+  border-radius:8px; padding:10px 12px;
+  display:flex; flex-direction:column; gap:6px;
+  transition:border-color 0.2s, background 0.2s;
+}
+.plab2-req-item-head {
+  display:flex; justify-content:space-between; align-items:center; gap:8px;
+}
+.plab2-req-type {
+  display:flex; align-items:center; gap:6px;
+  font-size:13px; font-weight:600;
+}
+/* Thumbnail — patient views uploaded result */
+.plab2-req-thumb {
+  width:44px; height:44px; border-radius:7px; overflow:hidden;
+  border:1px solid rgba(255,255,255,0.1); cursor:pointer; flex-shrink:0;
+  transition:transform 0.15s, border-color 0.15s;
+}
+.plab2-req-thumb:hover { transform:scale(1.08); border-color:rgba(56,189,248,0.5); }
+.plab2-req-thumb img { width:100%; height:100%; object-fit:cover; }
+
+.plab2-req-place {
+  display:flex; align-items:flex-start; gap:6px;
+  font-size:11.5px; color:#94a3b8;
+  border-top-width:1px; border-top-style:solid;
+  padding-top:6px; margin-top:2px;
+}
+.plab2-place-name { font-weight:600; color:#cbd5e1; }
+.plab2-place-meta { opacity:0.8; }
+.plab2-req-upload-status { font-size:10.5px; font-style:italic; }
+
+/* ── Lab Request legacy format ── */
+.plab2-lab-req-legacy { display:flex; flex-direction:column; gap:8px; }
+.plab2-lab-req-name {
+  font-size:14px; font-weight:700; color:#f0fdf4;
+  background:rgba(16,185,129,0.06); border:1px solid rgba(16,185,129,0.15);
+  border-radius:8px; padding:10px 12px;
+}
+.plab2-place-row {
+  display:flex; align-items:flex-start; gap:10px;
+  background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06);
+  border-radius:8px; padding:10px 12px;
+}
+
+/* ── Medication list ── */
+.plab2-med-list { display:flex; flex-direction:column; gap:8px; }
+.plab2-med-row {
+  display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:12px; align-items:center;
+  background:rgba(255,255,255,0.01); border:1px solid rgba(255,255,255,0.03);
+  border-radius:8px; padding:10px 12px;
+}
+.plab2-med-name-col { display:flex; flex-direction:column; gap:2px; }
+.plab2-med-name     { font-size:13px; color:#e2e8f0; font-weight:600; }
+.plab2-med-note     { font-size:11px; color:#64748b; }
+.plab2-med-usage    { font-size:12px; color:#94a3b8; }
+.plab2-med-duration { font-size:12px; color:#94a3b8; text-align:right; }
+
+/* Global note */
+.plab2-rx-note {
+  font-size:12px; color:#94a3b8; font-style:italic;
+  background:rgba(255,255,255,0.005); padding:8px 12px;
+  border-radius:6px; border-left:3px solid rgba(255,255,255,0.1);
+}
+
+/* ── Lightbox ── */
+.plab2-lightbox-overlay {
+  position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:9000;
+  display:flex; align-items:center; justify-content:center; padding:20px;
+  animation:plab2-rise 0.2s ease both;
+}
+.plab2-lightbox-close {
+  position:fixed; top:16px; right:16px;
+  background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.15);
+  border-radius:8px; color:#fff; cursor:pointer; padding:6px;
+  display:flex; align-items:center; justify-content:center;
+  transition:background 0.15s;
+}
+.plab2-lightbox-close:hover { background:rgba(255,255,255,0.2); }
+.plab2-lightbox-img {
+  max-width:90vw; max-height:85vh; border-radius:10px;
+  object-fit:contain; box-shadow:0 20px 60px rgba(0,0,0,0.5);
+}
+
+/* ── Responsive ── */
+@media (max-width:768px) {
+  .plab2-wrap  { gap:16px; }
+  .plab2-title { font-size:18px; }
+  .plab2-med-row { grid-template-columns:1fr; gap:4px; }
+  .plab2-med-duration { text-align:left; }
+}
+@media (max-width:480px) {
+  .plab2-tab { padding:8px 12px; font-size:13px; }
+  .plab2-rx-head { flex-direction:column; align-items:flex-start; }
+}

@@ -1,0 +1,409 @@
+/* ── PatientToothChart.css ───────────────────────────────────────────────────
+   Layout and colors mirror DoctorPatients dental chart exactly.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* ── Outer wrapper ── */
+.ptc-wrap {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 20px;
+  transition: background 0.3s;
+}
+.light-mode .ptc-wrap {
+  background: rgba(0,0,0,0.02);
+}
+
+/* ── Filter tabs ── */
+.ptc-filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.ptc-filter-btn {
+  padding: 5px 18px;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.ptc-filter-btn.active {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #fff;
+}
+.ptc-filter-btn:hover:not(.active) {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+/* ── Chart container ── */
+.ptc-chart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
+}
+
+/* ── Status legend row — same as DoctorPatients ── */
+.ptc-legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  padding: 6px 18px 4px;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+}
+.ptc-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.04);
+  flex-shrink: 0;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  user-select: none;
+}
+.ptc-legend-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Arch bar — colored horizontal bar above/below arch (DoctorPatients style) ── */
+.ptc-arch-bar {
+  width: 88%;
+  height: 5px;
+  border-radius: 3px;
+  margin: 3px auto;
+  flex-shrink: 0;
+  transition: background 0.3s, box-shadow 0.3s;
+  cursor: default;
+}
+
+/* ── Teeth rows ── */
+.ptc-teeth-row {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  justify-content: center;
+  min-width: max-content;
+}
+/* Upper row: teeth baseline at bottom */
+.ptc-teeth-upper { align-items: flex-end; }
+/* Lower row: teeth baseline at top */
+.ptc-teeth-lower { align-items: flex-start; }
+
+/* Quadrant label Q1/Q2/Q3/Q4 */
+.ptc-q-label {
+  font-size: 8px;
+  color: rgba(56,189,248,0.25);
+  font-weight: 700;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  letter-spacing: 1px;
+  padding: 0 4px;
+  align-self: center;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+/* Half-arch tooth groups */
+.ptc-half {
+  display: flex;
+  gap: 3px;
+  flex-wrap: nowrap;
+}
+.ptc-half-upper { align-items: flex-end; }
+.ptc-half-lower { align-items: flex-start; }
+
+/* Vertical midline between left/right halves */
+.ptc-midline-v {
+  width: 2px;
+  margin: 0 6px;
+  border-radius: 1px;
+  background: linear-gradient(180deg, transparent, rgba(56,189,248,0.35), rgba(56,189,248,0.2), transparent);
+  flex-shrink: 0;
+}
+.ptc-midline-upper { height: 60px; align-self: flex-end; }
+.ptc-midline-lower { height: 60px; align-self: flex-start; background: linear-gradient(180deg, rgba(56,189,248,0.2), rgba(56,189,248,0.35), transparent); }
+
+/* Horizontal midline between upper and lower arch */
+.ptc-midline-h {
+  width: 88%;
+  height: 1px;
+  margin: 4px 0;
+  background: linear-gradient(90deg,
+    transparent 0%, rgba(56,189,248,0.15) 20%,
+    rgba(56,189,248,0.25) 50%,
+    rgba(56,189,248,0.15) 80%, transparent 100%
+  );
+  position: relative;
+  flex-shrink: 0;
+}
+.ptc-midline-h-dot {
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(56,189,248,0.3);
+  border: 1px solid rgba(56,189,248,0.2);
+}
+
+/* Hint text */
+.ptc-hint {
+  font-size: 11px;
+  color: #64748b;
+  font-style: italic;
+  padding: 8px 18px 2px;
+  text-align: center;
+}
+
+/* ── Individual tooth ── */
+.ptc-tooth {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.15s cubic-bezier(0.34,1.56,0.64,1);
+}
+/* Upper tooth: hover/select lifts UP */
+.ptc-tooth.ptc-upper:hover,
+.ptc-tooth.ptc-upper.ptc-sel {
+  transform: translateY(-6px) scale(1.05);
+}
+/* Lower tooth: hover/select drops DOWN */
+.ptc-tooth.ptc-lower:hover,
+.ptc-tooth.ptc-lower.ptc-sel {
+  transform: translateY(6px) scale(1.05);
+}
+
+.ptc-num {
+  font-size: 10px;
+  font-weight: 700;
+  color: #64748b;
+  line-height: 1;
+  letter-spacing: 0.3px;
+  user-select: none;
+  transition: color 0.15s;
+}
+/* Number spacing */
+.ptc-tooth.ptc-upper .ptc-num { margin-bottom: auto; margin-top: 0; }
+.ptc-tooth.ptc-lower .ptc-num { margin-top: auto; margin-bottom: 0; }
+
+.ptc-svg-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Green dot — completed / history — exact match to DoctorPatients */
+.ptc-done-dot {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 1.5px solid #080a10;
+  box-shadow: 0 0 6px rgba(34,197,94,0.85);
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* ── Tooth detail panel ── */
+.ptc-detail {
+  margin-top: 16px;
+  background: rgba(56,189,248,0.04);
+  border: 1px solid rgba(56,189,248,0.22);
+  border-radius: 12px;
+  padding: 16px;
+  animation: ptc-fade-in 0.18s ease;
+}
+@keyframes ptc-fade-in {
+  from { opacity:0; transform:translateY(-6px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.ptc-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.ptc-detail-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.ptc-detail-close {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 16px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  line-height: 1;
+  transition: background 0.15s;
+}
+.ptc-detail-close:hover { background: rgba(255,255,255,0.07); }
+
+.ptc-detail-body { display: flex; flex-direction: column; gap: 12px; }
+
+/* ── Record sections ── */
+.ptc-section { display: flex; flex-direction: column; gap: 6px; }
+
+.ptc-section-title {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 2px;
+}
+.ptc-title-diag { color: #ef4444; }
+.ptc-title-trt  { color: #22c55e; }
+
+.ptc-card {
+  border-radius: 9px;
+  padding: 10px 12px;
+}
+.ptc-card-diag {
+  background: rgba(239,68,68,0.07);
+  border: 1px solid rgba(239,68,68,0.18);
+}
+.ptc-card-trt {
+  background: rgba(34,197,94,0.06);
+  border: 1px solid rgba(34,197,94,0.18);
+}
+
+.ptc-card-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ptc-card-meta {
+  font-size: 12px;
+  color: var(--text-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ptc-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ── Summary section ── */
+.ptc-summary {
+  margin-top: 20px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 14px;
+}
+.ptc-summary-head {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.ptc-sum-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  padding: 9px 12px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.ptc-sum-row:hover     { border-color: rgba(56,189,248,0.35); background: rgba(56,189,248,0.04); }
+.ptc-sum-active        { border-color: rgba(56,189,248,0.5)!important; background: rgba(56,189,248,0.07)!important; }
+
+.ptc-sum-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.ptc-sum-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  flex: 1;
+}
+.ptc-sum-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+
+.ptc-sum-tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 10px;
+}
+.ptc-tag-diag { color: #ef4444; background: rgba(239,68,68,0.10); }
+.ptc-tag-trt  { color: #22c55e; background: rgba(34,197,94,0.10); }
+
+/* ── Empty state ── */
+.ptc-empty {
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-align: center;
+  padding: 16px 0;
+  font-style: italic;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .ptc-wrap { padding: 14px; }
+  .ptc-q-label { display: none; }
+}
+@media (max-width: 600px) {
+  .ptc-wrap { padding: 10px; }
+  .ptc-half { gap: 2px; }
+  .ptc-num  { font-size: 8px; }
+  .ptc-legend-row { gap: 4px; padding: 4px 8px; }
+  .ptc-legend-item { font-size: 8.5px; padding: 2px 4px; }
+  .ptc-sum-tags { display: none; }
+}

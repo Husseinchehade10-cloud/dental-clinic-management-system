@@ -1,0 +1,207 @@
+/* ─── PatientProfile.css ─────────────────────────────────────────────────────── */
+
+.pp-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: pp-slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.pp-card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* ── Read-only Info Grid ── */
+.pp-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+.pp-info-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pp-info-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--text-secondary);
+}
+.pp-info-value {
+  font-size: 14px;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* ── Edit Form ── */
+.pp-edit-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+.pp-edit-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.pp-edit-toggle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary-color);
+  background: transparent;
+  border: 1px solid var(--primary-color);
+  border-radius: 8px;
+  padding: 4px 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.pp-edit-toggle:hover { background: rgba(59,130,246,0.1); }
+
+.pp-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+}
+.pp-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pp-form-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.pp-form-input,
+.pp-form-select {
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: rgba(255,255,255,0.05);
+  color: var(--text-primary);
+  font-size: 14px;
+  transition: border-color 0.2s;
+  width: 100%;
+  box-sizing: border-box;
+}
+.pp-form-input:focus,
+.pp-form-select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+}
+.light-mode .pp-form-input,
+.light-mode .pp-form-select {
+  background: #f8fafc;
+  color: #0f172a;
+}
+.pp-form-select option { background: #1e293b; color: #f8fafc; }
+.light-mode .pp-form-select option { background: #fff; color: #0f172a; }
+
+.pp-form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+/* ── Medications (read-only tags) ── */
+.pp-med-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pp-med-tag {
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(168,85,247,0.15);
+  border: 1px solid rgba(168,85,247,0.3);
+  color: #c084fc;
+  font-size: 13px;
+}
+
+/* ── Password section ── */
+.pp-pw-note {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin: 0 0 14px;
+  font-style: italic;
+}
+.pp-pw-error {
+  font-size: 13px;
+  color: #ef4444;
+  margin: 8px 0 0;
+}
+.pp-input-err {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 3px rgba(239,68,68,0.15) !important;
+}
+.pp-field-err {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: #ef4444;
+}
+
+/* ── Toast ── */
+.pp-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 500;
+  animation: pp-toast-in 0.3s ease;
+}
+.pp-toast.success { background: #22c55e; color: #fff; }
+.pp-toast.error   { background: #ef4444; color: #fff; }
+@keyframes pp-toast-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Loading ── */
+.pp-loading {
+  color: var(--text-secondary);
+  font-size: 14px;
+  padding: 40px;
+  text-align: center;
+}
+
+/* ── Medication empty / chart loading ── */
+.pp-no-meds {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+.pp-chart-loading {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .pp-profile { gap: 16px; }
+  .pp-info-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .pp-form-grid { grid-template-columns: 1fr; }
+  .pp-info-grid { grid-template-columns: 1fr 1fr; }
+  .pp-form-actions { flex-direction: column; }
+  .pp-form-actions .pp-btn { width: 100%; }
+}

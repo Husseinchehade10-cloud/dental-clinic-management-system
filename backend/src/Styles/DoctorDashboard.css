@@ -1,0 +1,16 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   DoctorDashboard.css
+   Extracted static styles from DoctorDashboard.jsx.
+   All major classes already live in index.css; only two small additions here.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* Clickable stat card (cursor only — no state dependency) */
+.dd-stat-clickable {
+  cursor: pointer;
+}
+
+/* Empty-state text inside activity list */
+.dd-empty-text {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
